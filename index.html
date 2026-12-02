@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGA Realschule Bayern – Prüfungsvorbereitung Deutsch (2022–2026)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN-SYSTEM & FARBKODIERUNG (BAYERISCHE REALSCHULE DEUTSCH)
+       - Bayerisches Blau / Indigo: Struktur, Prüfungsrahmen & pragmatische Texte
+       - Smaragd / Türkis: Literarische Texte & Perspektiven
+       - Amber / Koralle: Stilmittel, Wirkung & Stolpersteine
+       ========================================================================== */
+    :root {
+      --bg-page: #f7f9fc;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #dbe3ef;
+
+      /* Akzent 1: Bayerisches Blau / Indigo (Struktur & Pragmatik) */
+      --blau-primary: #1d4ed8;
+      --blau-dark: #1e3a8a;
+      --blau-bg: #eff6ff;
+      --blau-bg-2: #dbeafe;
+      --blau-border: #93c5fd;
+
+      /* Akzent 2: Smaragd / Türkis (Literarische Texte) */
+      --smaragd-primary: #0f766e;
+      --smaragd-dark: #115e59;
+      --smaragd-bg: #f0fdfa;
+      --smaragd-bg-2: #ccfbf1;
+      --smaragd-border: #5eead4;
+
+      /* Akzent 3: Amber / Koralle (Stilmittel, Wirkung & Stolpersteine) */
+      --amber-primary: #c2410c;
+      --amber-dark: #9a3412;
+      --amber-bg: #fff7ed;
+      --amber-bg-2: #ffedd5;
+      --amber-border: #fdba74;
+
+      /* Status */
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --err-text: #991b1b;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --transition: 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       KOPFZEILE & TOP-NAVIGATION
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem 0.65rem;
+    }
+
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .bavaria-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blau-dark) 0%, var(--blau-primary) 55%, var(--smaragd-primary) 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .app-subtitle {
+      margin: 0.12rem 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .exam-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-info {
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--blau-bg);
+      color: var(--blau-dark);
+      border: 1px solid var(--blau-border);
+    }
+
+    .badge-warn {
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.62rem 1rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: var(--blau-dark);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-index {
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-btn:not(.active) .nav-index {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & KARTEN
+       ========================================================================== */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .tab-section {
+      display: none;
+      animation: sectionFade 0.28s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes sectionFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-box {
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blau-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .kicker.smaragd { color: var(--smaragd-primary); }
+    .kicker.amber { color: var(--amber-primary); }
+
+    .section-title {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 76ch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .card-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 760px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 0.68rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn-blau {
+      background: var(--blau-primary);
+      color: #ffffff;
+    }
+
+    .btn-blau:hover {
+      background: var(--blau-dark);
+    }
+
+    .btn-smaragd {
+      background: var(--smaragd-primary);
+      color: #ffffff;
+    }
+
+    .btn-smaragd:hover {
+      background: var(--smaragd-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber-primary);
+      color: #ffffff;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-dark);
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       BEREICH 1: PRÜFUNGSÜBERBLICK, ZEITPLAN-RECHNER, SVG & REDEMITTEL
+       ========================================================================== */
+    .exam-pillar {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 1.5px solid var(--border);
+      background: #fcfdff;
+    }
+
+    .exam-pillar.blau {
+      background: var(--blau-bg);
+      border-color: var(--blau-border);
+    }
+
+    .exam-pillar.smaragd {
+      background: var(--smaragd-bg);
+      border-color: var(--smaragd-border);
+    }
+
+    .exam-pillar.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.55rem;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .pillar-title {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .pillar-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .key-rules-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .rule-mini {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .rule-mini strong {
+      display: block;
+      color: var(--blau-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Zeitplan-Rechner */
+    .time-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .preset-chip {
+      appearance: none;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .preset-chip.active, .preset-chip:hover {
+      background: var(--blau-dark);
+      color: #ffffff;
+      border-color: var(--blau-dark);
+    }
+
+    .time-bar-visual {
+      display: flex;
+      width: 100%;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      background: var(--bg-soft);
+    }
+
+    .time-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #ffffff;
+      transition: width 0.25s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    @media (min-width: 720px) {
+      .sliders-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .slider-item {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .slider-val {
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: var(--blau-bg);
+      color: var(--blau-dark);
+      font-size: 0.84rem;
+    }
+
+    input[type="range"].time-slider {
+      width: 100%;
+      accent-color: var(--blau-primary);
+      cursor: pointer;
+    }
+
+    .slider-note {
+      margin: 0.35rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .time-total-row {
+      margin-top: 1.15rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .time-total-row.over-budget {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* SVG-Schaubild Container */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+    }
+
+    /* Aufklappbare Bausteine / Redemittel */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 0.95rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .acc-trigger:hover {
+      background: #e2e8f0;
+    }
+
+    .acc-panel {
+      display: none;
+      padding: 1.05rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .acc-panel.open {
+      display: block;
+      animation: sectionFade 0.22s ease;
+    }
+
+    .phrase-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.93rem;
+    }
+
+    .phrase-list li span.tip {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       BEREICH 2: TEXTSORTEN, STILMITTEL-LEXIKON & WIRKUNGS-TRAINER
+       ========================================================================== */
+    .genre-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .genre-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .genre-btn.active-blau {
+      background: var(--blau-primary);
+      color: #ffffff;
+      border-color: var(--blau-primary);
+    }
+
+    .genre-btn.active-smaragd {
+      background: var(--smaragd-primary);
+      color: #ffffff;
+      border-color: var(--smaragd-primary);
+    }
+
+    .genre-detail-box {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 1.5px solid var(--border);
+      background: #fcfdff;
+    }
+
+    .genre-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    @media (min-width: 720px) {
+      .genre-meta-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .genre-meta-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      font-size: 0.89rem;
+    }
+
+    .genre-meta-card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    /* Stilmittel-Lexikon */
+    .lexicon-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lex-filter {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lex-filter.active {
+      background: var(--amber-primary);
+      color: #ffffff;
+      border-color: var(--amber-primary);
+    }
+
+    .lex-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .lex-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .lex-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--amber-primary);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .lex-card.perspektive {
+      border-top-color: var(--smaragd-primary);
+    }
+
+    .lex-card.syntax {
+      border-top-color: var(--blau-primary);
+    }
+
+    .lex-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .lex-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .lex-cat-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+    }
+
+    .lex-card.perspektive .lex-cat-pill {
+      background: var(--smaragd-bg);
+      color: var(--smaragd-dark);
+    }
+
+    .lex-card.syntax .lex-cat-pill {
+      background: var(--blau-bg);
+      color: var(--blau-dark);
+    }
+
+    .lex-example {
+      margin: 0;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.93rem;
+    }
+
+    .lex-effect {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Wirkungs-Trainer */
+    .trainer-box {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .trainer-quote {
+      background: #ffffff;
+      border-left: 4px solid var(--amber-primary);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .trainer-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .trainer-opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .trainer-opt-btn:hover:not(:disabled) {
+      border-color: var(--amber-primary);
+      background: #fffaf5;
+    }
+
+    .trainer-opt-btn.right {
+      background: var(--ok-bg);
+      border-color: #10b981;
+      color: var(--ok-text);
+    }
+
+    .trainer-opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: #ef4444;
+      color: var(--err-text);
+    }
+
+    /* ==========================================================================
+       BEREICH 3: PRÜFUNGSPRAXIS (2022–2026) & STOLPERSTEINE
+       ========================================================================== */
+    .years-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .years-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .year-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      background: #fcfdff;
+    }
+
+    .year-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .year-badge {
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--blau-bg-2);
+      color: var(--blau-dark);
+    }
+
+    .year-track-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .year-track-tag.prag {
+      background: var(--blau-bg);
+      color: var(--blau-dark);
+      border: 1px solid var(--blau-border);
+    }
+
+    .year-track-tag.lit {
+      background: var(--smaragd-bg);
+      color: var(--smaragd-dark);
+      border: 1px solid var(--smaragd-border);
+    }
+
+    .year-topic {
+      margin: 0 0 0.45rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .year-tasks {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .year-tasks li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Interaktiver Muster-Textauszug */
+    .sample-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hl-btn.active {
+      background: var(--smaragd-dark);
+      color: #ffffff;
+      border-color: var(--smaragd-dark);
+    }
+
+    .sample-text-box {
+      background: #fcfdff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      margin-bottom: 1.1rem;
+    }
+
+    .mark-span {
+      padding: 0.08rem 0.28rem;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .mark-span.active-mittel {
+      background: var(--amber-bg-2);
+      color: var(--amber-dark);
+      outline: 2px solid var(--amber-primary);
+    }
+
+    .mark-span.active-persp {
+      background: var(--smaragd-bg-2);
+      color: var(--smaragd-dark);
+      outline: 2px solid var(--smaragd-primary);
+    }
+
+    .mark-span.active-kern {
+      background: var(--blau-bg-2);
+      color: var(--blau-dark);
+      outline: 2px solid var(--blau-primary);
+    }
+
+    .outline-preview {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .outline-preview ol {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .outline-preview li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Stolpersteine */
+    .pitfall-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber-primary);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      background: #ffffff;
+    }
+
+    .pitfall-title {
+      margin: 0 0 0.4rem;
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--amber-dark);
+    }
+
+    .pitfall-text {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .vs-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.87rem;
+    }
+
+    .vs-wrong {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .vs-right {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       BEREICH 4: QUIZ (3 SCHWIERIGKEITSSTUFEN)
+       ========================================================================== */
+    .level-selector {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 760px) {
+      .level-selector {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .level-card-btn {
+      appearance: none;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .level-card-btn:hover {
+      border-color: var(--blau-primary);
+      background: var(--blau-bg);
+    }
+
+    .level-card-btn.selected-1 {
+      border-color: var(--smaragd-primary);
+      background: var(--smaragd-bg);
+    }
+
+    .level-card-btn.selected-2 {
+      border-color: var(--blau-primary);
+      background: var(--blau-bg);
+    }
+
+    .level-card-btn.selected-3 {
+      border-color: var(--amber-primary);
+      background: var(--amber-bg);
+    }
+
+    .level-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      margin-bottom: 0.35rem;
+    }
+
+    .level-name {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .level-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quiz-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .q-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .q-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--smaragd-primary), var(--blau-primary), var(--amber-primary));
+      transition: width 0.3s ease;
+    }
+
+    .q-type-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--blau-bg);
+      color: var(--blau-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .q-text {
+      margin: 0 0 1.15rem;
+      font-size: 1.14rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .q-opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.88rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .q-opt-btn:hover:not(:disabled) {
+      border-color: var(--blau-primary);
+      background: var(--blau-bg);
+    }
+
+    .q-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .q-opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: #10b981;
+      color: var(--ok-text);
+    }
+
+    .q-opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: #ef4444;
+      color: var(--err-text);
+    }
+
+    .q-feedback {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .q-feedback.show {
+      display: block;
+      animation: sectionFade 0.22s ease;
+    }
+
+    .q-feedback.correct {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .q-feedback.wrong {
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .summary-banner {
+      text-align: center;
+      padding: 1.6rem 1.2rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--blau-bg) 0%, var(--smaragd-bg) 50%, var(--amber-bg) 100%);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-score {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      margin: 0.3rem 0;
+    }
+
+    .summary-review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      background: #fcfdff;
+      margin-bottom: 0.7rem;
+    }
+
+    .summary-review-item.ok {
+      border-left: 4px solid #10b981;
+    }
+
+    .summary-review-item.bad {
+      border-left: 4px solid #ef4444;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       KOPFZEILE & TOP-NAVIGATION
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div class="brand-group">
+          <div class="bavaria-crest" aria-hidden="true">TGA</div>
+          <div>
+            <h1 class="app-title">TGA Realschule Bayern – Prüfungsvorbereitung Deutsch</h1>
+            <p class="app-subtitle">Textgebundener Aufsatz · Erschließen pragmatischer &amp; literarischer Texte (Abschlussprüfungen 2022–2026)</p>
+          </div>
+        </div>
+        <div class="exam-badges" aria-label="Prüfungsdaten">
+          <span class="badge-info">240 Min. Prüfungszeit</span>
+          <span class="badge-info">1 aus 3 Themen wählen</span>
+          <span class="badge-warn">Rechtschreibwörterbuch erlaubt</span>
+        </div>
+      </div>
+
+      <nav class="nav-bar" role="tablist" aria-label="Hauptbereiche">
+        <button type="button" class="nav-btn active" role="tab" id="nav-1" aria-selected="true" aria-controls="sec-1" data-sec="1">
+          <span class="nav-index">1</span>
+          <span>Prüfungsüberblick &amp; Aufbau</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="nav-2" aria-selected="false" aria-controls="sec-2" data-sec="2">
+          <span class="nav-index">2</span>
+          <span>Textsorten, Stilmittel &amp; Analyse</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="nav-3" aria-selected="false" aria-controls="sec-3" data-sec="3">
+          <span class="nav-index">3</span>
+          <span>Prüfungspraxis (2022–2026) &amp; Stolpersteine</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="nav-4" aria-selected="false" aria-controls="sec-4" data-sec="4">
+          <span class="nav-index">4</span>
+          <span>Quiz (3 Schwierigkeitsstufen)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ======================================================================
+         BEREICH 1: PRÜFUNGSÜBERBLICK & AUFBAU
+         ====================================================================== -->
+    <section id="sec-1" class="tab-section active" role="tabpanel" aria-labelledby="nav-1">
+      <div class="hero-box">
+        <span class="kicker">Bereich 1 · Rahmen, Zeitplan, Struktur &amp; Redemittel</span>
+        <h2 class="section-title">Prüfungsüberblick &amp; Aufbau des Textgebundenen Aufsatzes (TGA)</h2>
+        <p class="section-desc">
+          Im bayerischen Realschulabschluss Deutsch (240 Minuten Gesamtzeit) wählst du eines von drei Themen.
+          Der klassische Begriff <strong>Textgebundener Aufsatz (TGA)</strong> entspricht heute im Kern den Aufgabenformaten
+          <strong>„Erschließen eines pragmatischen Textes“</strong> und <strong>„Erschließen eines literarischen Textes“</strong>.
+        </p>
+      </div>
+
+      <!-- Die 3 Prüfungsbereiche in Bayern -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Einordnung im bayerischen Realschulabschluss Deutsch</h3>
+            <p class="card-sub">Du bearbeitest genau einen der drei Bereiche – als Hilfsmittel ist ein gedrucktes deutsches Rechtschreibwörterbuch zugelassen.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="exam-pillar blau">
+            <span class="pillar-tag">Thema 1 · Argumentation</span>
+            <h4 class="pillar-title">Materialgestütztes Argumentieren</h4>
+            <p class="pillar-text">
+              Auswertung mehrerer Materialien (Artikel, Diagramme, Interviews) zu einer Streitfrage mit Pro-/Contra-Abwägung, eigenem Wissen und angefügter Gliederung.
+            </p>
+          </div>
+
+          <div class="exam-pillar blau">
+            <span class="pillar-tag">Thema 2 · TGA Pragmatik</span>
+            <h4 class="pillar-title">Erschließen pragmatischer Texte</h4>
+            <p class="pillar-text">
+              Sachtexte bzw. journalistische Texte (z. B. Kommentar, Glosse, Reportage) zusammenfassen (inkl. Aufbau), sprachliche Mittel &amp; Wirkung untersuchen sowie Stellung beziehen / kreativ schreiben.
+            </p>
+          </div>
+
+          <div class="exam-pillar smaragd">
+            <span class="pillar-tag">Thema 3 · TGA Literatur</span>
+            <h4 class="pillar-title">Erschließen literarischer Texte</h4>
+            <p class="pillar-text">
+              Erzählungen, Kurzgeschichten oder Romanauszüge erschließen: Inhalt zusammenfassen, Figuren/Konflikt/Perspektive &amp; sprachliche Wirkung analysieren und produktiv weiterschreiben.
+            </p>
+          </div>
+        </div>
+
+        <div class="key-rules-strip">
+          <div class="rule-mini">
+            <strong>Gliederung</strong>
+            Eine saubere Gliederung (vor oder am Ende des Aufsatzes – je nach Aufgabenstellung) zeigt den roten Faden deiner Arbeit.
+          </div>
+          <div class="rule-mini">
+            <strong>Zeitform Präsens</strong>
+            Zusammenfassung und Textanalyse stehen im <strong>Präsens</strong> (Vorzeitigkeit im Text durch Perfekt/Plusquamperfekt).
+          </div>
+          <div class="rule-mini">
+            <strong>Textbelege</strong>
+            Behauptungen und Stilmittel stets mit Zeilenangaben (z. B. <em>vgl. Z. 14–18</em>) oder kurzen Zitaten belegen.
+          </div>
+          <div class="rule-mini">
+            <strong>Eigene Worte</strong>
+            Inhaltsangabe und Analyse konsequent in eigenen Worten formulieren – nicht abschreiben oder bloß nacherzählen.
+          </div>
+        </div>
+      </article>
+
+      <!-- Interaktiver Zeitplan-Rechner (240 Min.) -->
+      <article class="card" aria-labelledby="timer-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="timer-heading">Interaktiver Zeitplan-Rechner (240 Minuten Gesamtzeit)</h3>
+            <p class="card-sub">Passe die Minuten pro Arbeitsschritt mit den Reglern an oder wähle eine bewährte Prüfungsstrategie.</p>
+          </div>
+        </div>
+
+        <div class="time-presets" role="group" aria-label="Zeitplan-Vorlagen">
+          <button type="button" class="preset-chip active" data-time-preset="balanced">Ausgewogen (240 Min.)</button>
+          <button type="button" class="preset-chip" data-time-preset="analysis-focus">Fokus Analyse &amp; Wirkung</button>
+          <button type="button" class="preset-chip" data-time-preset="creative-focus">Fokus Stellungnahme / Textarbeit</button>
+        </div>
+
+        <div class="time-bar-visual" id="time-bar-visual" aria-hidden="true"></div>
+
+        <div class="sliders-grid" id="time-sliders-grid"></div>
+
+        <div class="time-total-row" id="time-total-row"></div>
+      </article>
+
+      <!-- Visuelles SVG-Schaubild zum Aufbau des TGA -->
+      <article class="card" aria-labelledby="svg-aufbau-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="svg-aufbau-heading">Visueller Bauplan: So ist ein TGA-Aufsatz aufgebaut</h3>
+            <p class="card-sub">Von der Einleitung über die einzelnen Hauptteil-Aufgaben bis zum Schlussgedanken und der Gliederung.</p>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 980 430" role="img" aria-label="Aufbau eines textgebundenen Aufsatzes im Realschulabschluss">
+            <defs>
+              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+              </marker>
+              <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+              <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c" />
+              </marker>
+            </defs>
+
+            <!-- 1. Einleitung -->
+            <rect x="20" y="20" width="290" height="118" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+            <text x="165" y="46" text-anchor="middle" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="14" font-weight="800">
+              1. Einleitung (Basissatz)
+            </text>
+            <text x="165" y="68" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Autor/-in, Titel, Textsorte &amp; Quelle/Jahr
+            </text>
+            <text x="165" y="88" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Thema &amp; Kernaussage / Absicht nennen
+            </text>
+            <text x="165" y="108" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11.5">
+              • Passender Einstieg ohne Vorwegnahme
+            </text>
+
+            <!-- Pfeil 1 -> 2 -->
+            <path d="M 310 79 L 348 79" stroke="#1d4ed8" stroke-width="2.4" fill="none" marker-end="url(#arr-b)" />
+
+            <!-- 2. Hauptteil 1: Inhaltsangabe -->
+            <rect x="354" y="20" width="280" height="118" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+            <text x="494" y="46" text-anchor="middle" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="14" font-weight="800">
+              2. Hauptteil 1: Zusammenfassung
+            </text>
+            <text x="494" y="68" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Kernaussagen in eigenen Worten, Präsens
+            </text>
+            <text x="494" y="88" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Pragmatik: Aufbau / Sinnabschnitte zeigen
+            </text>
+            <text x="494" y="108" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11.5">
+              • Keine Details, Zitate oder eigene Meinung
+            </text>
+
+            <!-- Pfeil 2 -> 3 -->
+            <path d="M 634 79 L 672 79" stroke="#c2410c" stroke-width="2.4" fill="none" marker-end="url(#arr-a)" />
+
+            <!-- 3. Hauptteil 2: Analyse & Wirkung -->
+            <rect x="678" y="20" width="282" height="118" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2" />
+            <text x="819" y="46" text-anchor="middle" fill="#9a3412" font-family="Inter, sans-serif" font-size="14" font-weight="800">
+              3. Hauptteil 2: Sprache &amp; Wirkung
+            </text>
+            <text x="819" y="68" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Stilmittel, Wortwahl, Satzbau, Perspektive
+            </text>
+            <text x="819" y="88" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Konkrete Wirkung auf Leser/-innen erklären
+            </text>
+            <text x="819" y="108" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11.5">
+              • Immer mit Zeilenangabe / Beleg stützen
+            </text>
+
+            <!-- Verbindung nach unten zu Hauptteil 3 -->
+            <path d="M 819 138 L 819 178 L 494 178 L 494 202" stroke="#0f766e" stroke-width="2.4" fill="none" marker-end="url(#arr-s)" />
+
+            <!-- 4. Hauptteil 3: Vertiefung / Weiterführung -->
+            <rect x="190" y="208" width="608" height="102" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+            <text x="494" y="234" text-anchor="middle" fill="#115e59" font-family="Inter, sans-serif" font-size="14.5" font-weight="800">
+              4. Hauptteil 3: Weiterführende Teilaufgaben (je nach Prüfungsaufgabe)
+            </text>
+            <text x="494" y="256" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Stellungnahme / Position (oft ca. 250 Wörter) · Textsortennachweis (z. B. Glosse/Reportage)
+            </text>
+            <text x="494" y="276" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12">
+              • Figuren-/Konfliktvergleich · Produktives Schreiben (innerer Monolog, Perspektivenwechsel, Szene)
+            </text>
+            <text x="494" y="295" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11.5">
+              • Aufgabengebundene Perspektive &amp; Wortzahl-/Formvorgaben exakt beachten
+            </text>
+
+            <!-- Pfeile nach unten zu Schluss & Gliederung -->
+            <path d="M 350 310 L 250 342" stroke="#1d4ed8" stroke-width="2.2" fill="none" marker-end="url(#arr-b)" />
+            <path d="M 640 310 L 730 342" stroke="#1d4ed8" stroke-width="2.2" fill="none" marker-end="url(#arr-b)" />
+
+            <!-- 5. Schlussgedanke -->
+            <rect x="75" y="348" width="350" height="66" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+            <text x="250" y="373" text-anchor="middle" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="13.5" font-weight="800">
+              5. Schlussgedanke
+            </text>
+            <text x="250" y="395" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5">
+              Abrundung, Kerngedanke, Ausblick oder Bezug zur Gegenwart (keine neuen Argumente)
+            </text>
+
+            <!-- 6. Gliederung -->
+            <rect x="555" y="348" width="350" height="66" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" />
+            <text x="730" y="373" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="13.5" font-weight="800">
+              6. Gliederung
+            </text>
+            <text x="730" y="395" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11.5">
+              Übersichtliche Struktur aller Aufsatzteile mit klaren Stichpunkten
+            </text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Aufklappbare Bausteine mit Formulierungshilfen -->
+      <article class="card" aria-labelledby="phrases-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="phrases-heading">Formulierungshilfen &amp; Redemittel (aufklappbar)</h3>
+            <p class="card-sub">Präzise Satzanfänge für jeden Abschnitt deines Aufsatzes – passe sie stets an deinen Text an.</p>
+          </div>
+        </div>
+
+        <div class="accordion-list" id="phrases-accordion">
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="true">
+              <span>A. Einleitung (Basissatz &amp; Hinführung)</span>
+              <span>−</span>
+            </button>
+            <div class="acc-panel open">
+              <ul class="phrase-list">
+                <li>
+                  „In dem [Kommentar / Bericht / Erzähltext] ‚[Titel]‘ von [Autor/-in], erschienen [Jahr / Quelle], setzt sich der/die Verfasser/-in mit dem Thema [Thema] auseinander.“
+                  <span class="tip">Klassischer Basissatz – deckt Autor, Titel, Textsorte, Quelle/Jahr und Thema ab.</span>
+                </li>
+                <li>
+                  „Der Autor verfolgt dabei das Ziel, [Leser/-innen für ... zu sensibilisieren / einen Einblick in ... zu geben / eine Entwicklung kritisch zu hinterfragen].“
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>B. Inhaltsangabe &amp; Textaufbau</span>
+              <span>+</span>
+            </button>
+            <div class="acc-panel">
+              <ul class="phrase-list">
+                <li>
+                  „Zu Beginn schildert der Text ..., bevor im zweiten Abschnitt deutlich wird, dass ...“
+                  <span class="tip">Zeigt den Aufbau des pragmatischen Textes im Präsens.</span>
+                </li>
+                <li>
+                  „Im Zentrum der Handlung steht [Figur], die sich mit dem Konflikt konfrontiert sieht, dass ...“
+                  <span class="tip">Hilfreich bei literarischen Texten – kurz, sachlich und ohne Nacherzähl-Details.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>C. Sprachliche Mittel &amp; Wirkung</span>
+              <span>+</span>
+            </button>
+            <div class="acc-panel">
+              <ul class="phrase-list">
+                <li>
+                  „Durch die Metapher ‚[Zitat]‘ (Z. [Nr.]) veranschaulicht der Autor [Sachverhalt], sodass sich die Leserschaft [Wirkung, z. B. das Bild lebendig vorstellen] kann.“
+                </li>
+                <li>
+                  „Die gehäuften [kurzen Sätze / rhetorischen Fragen] (vgl. Z. [Nr.]) erzeugen ein Gefühl von [Dringlichkeit / Nachdenklichkeit] und lenken die Aufmerksamkeit auf ...“
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>D. Überleitungen &amp; Schlussgedanke</span>
+              <span>+</span>
+            </button>
+            <div class="acc-panel">
+              <ul class="phrase-list">
+                <li>
+                  „Nachdem die sprachliche Gestaltung untersucht wurde, stellt sich im Folgenden die Frage, inwiefern ...“
+                  <span class="tip">Saubere Überleitung zur Stellungnahme oder vertiefenden Teilaufgabe.</span>
+                </li>
+                <li>
+                  „Zusammenfassend lässt sich festhalten, dass der Text einen wichtigen Denkanstoß liefert, wenn es darum geht, ...“
+                  <span class="tip">Schlussgedanke: abrunden und ausblicken, ohne den gesamten Text erneut zusammenzufassen.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         BEREICH 2: TEXTSORTEN, STILMITTEL-LEXIKON & WIRKUNGS-TRAINER
+         ====================================================================== -->
+    <section id="sec-2" class="tab-section" role="tabpanel" aria-labelledby="nav-2">
+      <div class="hero-box">
+        <span class="kicker smaragd">Bereich 2 · Textsortenwissen, Stilmittel &amp; Wirkungsanalyse</span>
+        <h2 class="section-title">Textsorten unterscheiden, Stilmittel deuten &amp; Wirkung belegen</h2>
+        <p class="section-desc">
+          Eine gute Analyse nennt nicht nur Fachbegriffe, sondern erklärt genau, <strong>warum</strong> ein sprachliches Mittel eingesetzt wird und <strong>welche Wirkung</strong> es beim Lesen entfaltet.
+        </p>
+      </div>
+
+      <!-- Interaktiver Vergleich: Pragmatische vs. Literarische Texte -->
+      <article class="card" aria-labelledby="genres-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="genres-heading">Textsorten-Vergleich: Pragmatische vs. Literarische Texte</h3>
+            <p class="card-sub">Wähle eine Textsorte aus, um typische Merkmale, Absicht und Prüfungsfokus zu sehen.</p>
+          </div>
+        </div>
+
+        <div class="genre-tabs" id="genre-tabs" role="group" aria-label="Textsorten auswählen"></div>
+        <div class="genre-detail-box" id="genre-detail-box"></div>
+      </article>
+
+      <!-- Filterbares Stilmittel- & Wirkungs-Lexikon -->
+      <article class="card" aria-labelledby="lexicon-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="lexicon-heading">Stilmittel- &amp; Analyse-Lexikon (mit Wirkung)</h3>
+            <p class="card-sub">Filtere nach Kategorie und nutze die prüfungsnahen Wirkungsformulierungen als Orientierung.</p>
+          </div>
+        </div>
+
+        <div class="lexicon-controls" role="group" aria-label="Stilmittel filtern">
+          <button type="button" class="lex-filter active" data-lex-filter="all">Alle (10)</button>
+          <button type="button" class="lex-filter" data-lex-filter="bildhaft">Bildhafte Sprache</button>
+          <button type="button" class="lex-filter" data-lex-filter="rhetorik">Rhetorik &amp; Ton</button>
+          <button type="button" class="lex-filter" data-lex-filter="syntax">Satzbau &amp; Stil</button>
+          <button type="button" class="lex-filter" data-lex-filter="perspektive">Erzählperspektive</button>
+        </div>
+
+        <div class="lex-grid" id="lexicon-grid"></div>
+      </article>
+
+      <!-- Interaktiver Wirkungs-Trainer -->
+      <article class="card" aria-labelledby="trainer-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="trainer-heading">Interaktiver Wirkungs-Trainer</h3>
+            <p class="card-sub">Wähle aus dem Textbeispiel die treffendste Wirkungsformulierung für die Prüfung.</p>
+          </div>
+          <button type="button" class="btn btn-amber" id="trainer-next-btn">Nächstes Beispiel</button>
+        </div>
+
+        <div class="trainer-box" id="trainer-stage"></div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         BEREICH 3: PRÜFUNGSPRAXIS (2022–2026) & STOLPERSTEINE
+         ====================================================================== -->
+    <section id="sec-3" class="tab-section" role="tabpanel" aria-labelledby="nav-3">
+      <div class="hero-box">
+        <span class="kicker amber">Bereich 3 · Prüfungsjahre 2022–2026, Muster-Analyse &amp; Fehlerfallen</span>
+        <h2 class="section-title">Prüfungspraxis (2022–2026) &amp; typische Stolpersteine</h2>
+        <p class="section-desc">
+          Prüfungsaufgaben der letzten Jahre zeigen klare wiederkehrende Muster: Zusammenfassung mit Aufbau/Struktur, Untersuchung sprachlicher Mittel &amp; Wirkung, Textsortennachweis/Figurenbezug sowie Stellungnahme oder kreativer Schreibauftrag.
+        </p>
+      </div>
+
+      <!-- Prüfungsformate & Themenlinien 2022–2026 -->
+      <article class="card" aria-labelledby="years-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="years-heading">Prüfungsformate &amp; typische Aufgabenlinien (2022–2026)</h3>
+            <p class="card-sub">Überblick über typische Aufgabenstellungen und Themenfelder aus den bayerischen Realschul-Abschlussprüfungen.</p>
+          </div>
+        </div>
+
+        <div class="years-grid" id="years-grid"></div>
+      </article>
+
+      <!-- Interaktiver Muster-Aufbau an einem konkreten Textauszug -->
+      <article class="card" aria-labelledby="sample-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="sample-heading">Interaktiver Muster-Aufbau an einem Prüfungsnahen Textauszug</h3>
+            <p class="card-sub">Klicke auf die Markierungs-Modi, um sprachliche Mittel, Erzählperspektive und Kernaussage im Text hervorzuheben.</p>
+          </div>
+        </div>
+
+        <div class="sample-toolbar" role="group" aria-label="Textstellen markieren">
+          <button type="button" class="hl-btn active" data-hl="all">Alle Ebenen zeigen</button>
+          <button type="button" class="hl-btn" data-hl="mittel">Stilmittel &amp; Bilder</button>
+          <button type="button" class="hl-btn" data-hl="persp">Erzählperspektive</button>
+          <button type="button" class="hl-btn" data-hl="kern">Kernaussage / Konflikt</button>
+        </div>
+
+        <div class="sample-text-box" id="sample-text-box">
+          <span class="mark-span active-persp" data-role="persp">Seit zwanzig Minuten starre ich auf den blinkenden Cursor, während draußen der Regen gegen die Fensterscheibe trommelt.</span>
+          <span class="mark-span active-mittel" data-role="mittel">Jeder Tastenanschlag fühlt sich an wie ein schwerer Stein, den ich bergauf schiebe.</span>
+          <span class="mark-span active-kern" data-role="kern">Eigentlich wollte ich den Beitrag längst fertig haben, doch die Angst, das falsche Wort zu wählen, hält mich fest.</span>
+          <span class="mark-span active-mittel" data-role="mittel">Draußen huscht ein Lichtstrahl vorbei – kurz, hell, verschwunden.</span>
+          <span class="mark-span active-kern" data-role="kern">Vielleicht beginnt ein guter Text nicht mit dem perfekten Satz, sondern mit dem Mut, einfach anzufangen.</span>
+        </div>
+
+        <div class="outline-preview">
+          <strong>Muster-Gliederung für eine literarische TGA-Aufgabe zu diesem Auszug:</strong>
+          <ol>
+            <li><strong>Einleitung:</strong> Basissatz (Textauszug, Ich-Erzählung, Thema Schreibblockade &amp; Aufbruch).</li>
+            <li><strong>Hauptteil 1 – Inhaltsangabe:</strong> Zusammenfassung der inneren Blockade des Ich-Erzählers beim Schreiben im Präsens.</li>
+            <li><strong>Hauptteil 2 – Sprachliche Gestaltung &amp; Perspektive:</strong> Ich-Perspektive (Nähe), Metapher &amp; Vergleich („schwerer Stein“, Regen „trommelt“), Ellipse/Parataxe („kurz, hell, verschwunden“) und deren Wirkung.</li>
+            <li><strong>Hauptteil 3 – Weiterführender Schreibauftrag:</strong> Z. B. innerer Monolog oder Stellungnahme zum Umgang mit Leistungs- und Perfektionsdruck.</li>
+            <li><strong>Schlussgedanke:</strong> Fazit zur Bedeutung von Gelassenheit und erstem Schritt (ohne erneute Zusammenfassung).</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Typische Stolpersteine: Falsch vs. Richtig -->
+      <article class="card" aria-labelledby="pitfalls-heading">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" id="pitfalls-heading">Typische Stolpersteine – Falsch vs. Richtig</h3>
+            <p class="card-sub">Diese fünf Fehler kosten in der Prüfung oft wertvolle Punkte – so machst du es besser.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="pitfall-card">
+            <h4 class="pitfall-title">1. Nacherzählen statt Zusammenfassen</h4>
+            <p class="pitfall-text">In der Inhaltsangabe zählen nur die wesentlichen Stationen und Kernaussagen – keine Nebenszenen oder wörtlichen Dialoge.</p>
+            <div class="vs-box">
+              <div class="vs-wrong">✗ „Dann nimmt er die Tasse, trinkt einen Schluck Kaffee, schaut aus dem Fenster und murmelt leise vor sich hin…“</div>
+              <div class="vs-right">✓ „Zu Beginn schildert der Text die innere Unruhe der Hauptfigur vor einer wichtigen Entscheidung.“</div>
+            </div>
+          </div>
+
+          <div class="pitfall-card">
+            <h4 class="pitfall-title">2. Tempuswechsel weg vom Präsens</h4>
+            <p class="pitfall-text">In Zusammenfassung und Analyse schreibst du im Präsens – auch wenn die Geschichte im Präteritum erzählt ist.</p>
+            <div class="vs-box">
+              <div class="vs-wrong">✗ „Der Autor beschrieb das Problem und zeigte, wie die Figur verzweifelte.“</div>
+              <div class="vs-right">✓ „Der Autor beschreibt das Problem und zeigt, wie die Figur verzweifelt (bzw. verzweifelt ist).“</div>
+            </div>
+          </div>
+
+          <div class="pitfall-card">
+            <h4 class="pitfall-title">3. Stilmittel nur benennen ohne Wirkung</h4>
+            <p class="pitfall-text">Ein Fachbegriff allein reicht nicht: Zeige immer, welche Wirkung das Mittel beim Leser erzeugt.</p>
+            <div class="vs-box">
+              <div class="vs-wrong">✗ „In Zeile 12 steht eine Metapher und in Zeile 15 eine Alliteration.“</div>
+              <div class="vs-right">✓ „Die Metapher ‚…‘ (Z. 12) veranschaulicht die Belastung bildhaft und verstärkt die eindringliche Wirkung des Appells.“</div>
+            </div>
+          </div>
+
+          <div class="pitfall-card">
+            <h4 class="pitfall-title">4. Zitate ohne Beleg oder Einbindung</h4>
+            <p class="pitfall-text">Kurze Zitate müssen in deinen eigenen Satzbau integriert und mit Zeilenangabe belegt werden.</p>
+            <div class="vs-box">
+              <div class="vs-wrong">✗ „Das ist total schlimm. ‚Kein Ausweg mehr in Sicht‘.“</div>
+              <div class="vs-right">✓ „Die Ausweglosigkeit wird durch die Formulierung ‚Kein Ausweg mehr in Sicht‘ (Z. 24) besonders zugespitzt.“</div>
+            </div>
+          </div>
+
+          <div class="pitfall-card">
+            <h4 class="pitfall-title">5. Teilaufgaben übersehen oder Vorgaben ignorieren</h4>
+            <p class="pitfall-text">Markiere jede Teilaufgabe (z. B. Aufbau nennen, Stellungnahme ca. 250 Wörter, Gliederung) und hake sie beim Schreiben ab.</p>
+            <div class="vs-box">
+              <div class="vs-wrong">✗ Zusammenfassen und analysieren, aber die Stellungnahme am Ende weglassen oder nur drei Sätze schreiben.</div>
+              <div class="vs-right">✓ Jede Teilaufgabe klar im Hauptteil abarbeiten, Wort- und Perspektivvorgaben erfüllen und Gliederung nicht vergessen.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         BEREICH 4: QUIZ (3 SCHWIERIGKEITSSTUFEN)
+         ====================================================================== -->
+    <section id="sec-4" class="tab-section" role="tabpanel" aria-labelledby="nav-4">
+      <div class="hero-box">
+        <span class="kicker">Bereich 4 · Wissen testen in 3 Stufen</span>
+        <h2 class="section-title">TGA-Prüfungsquiz (3 Schwierigkeitsstufen)</h2>
+        <p class="section-desc">
+          Wähle zwischen <strong>Stufe 1 (Basis)</strong>, <strong>Stufe 2 (Fortgeschritten)</strong> und <strong>Stufe 3 (Prüfungsniveau)</strong>. Jede Stufe enthält 6 spezifische Aufgaben (insgesamt 18 Fragen) mit sofortigem Feedback und ausführlicher Erklärung.
+        </p>
+      </div>
+
+      <article class="card">
+        <div class="level-selector" role="group" aria-label="Schwierigkeitsstufe wählen">
+          <button type="button" class="level-card-btn selected-1" data-level="1">
+            <span class="level-badge">Stufe 1 · 6 Fragen</span>
+            <span class="level-name">Basis / Grundlagen</span>
+            <span class="level-sub">Prüfungsrahmen, Zeit, Zeitform, Aufbau &amp; Grundbegriffe</span>
+          </button>
+
+          <button type="button" class="level-card-btn" data-level="2">
+            <span class="level-badge">Stufe 2 · 6 Fragen</span>
+            <span class="level-name">Fortgeschritten / Analyse &amp; Wirkung</span>
+            <span class="level-sub">Stilmittel, Erzählperspektive, Textsorten &amp; Wirkung</span>
+          </button>
+
+          <button type="button" class="level-card-btn" data-level="3">
+            <span class="level-badge">Stufe 3 · 6 Fragen</span>
+            <span class="level-name">Prüfungsniveau / Transfer &amp; Fehlerdiagnose</span>
+            <span class="level-sub">Prüfungspraxis 2022–2026, Stolpersteine &amp; Teilaufgaben</span>
+          </button>
+        </div>
+
+        <div class="quiz-meta-bar">
+          <div class="quiz-pills">
+            <span class="quiz-pill" id="q-counter">Frage 1 / 6</span>
+            <span class="quiz-pill" id="q-score">Punkte: 0 / 6</span>
+            <span class="quiz-pill" id="q-level-pill">Stufe 1: Basis</span>
+          </div>
+          <button type="button" class="btn btn-ghost" id="q-reset-btn">Stufe neu starten</button>
+        </div>
+
+        <div class="q-progress-track" aria-hidden="true">
+          <div class="q-progress-fill" id="q-progress-fill"></div>
+        </div>
+
+        <div id="q-stage"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    TGA-Lernplattform für den bayerischen Realschulabschluss Deutsch (2022–2026) · Reine HTML5-, CSS3-, Vanilla-JS- &amp; SVG-Anwendung.
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: NAVIGATION, ZEITPLAN-RECHNER, LEXIKON, TRAINER, PRAXIS & QUIZ
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. TOP-NAVIGATION
+         ---------------------------------------------------------------------- */
+      const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
+      const sections = Array.from(document.querySelectorAll(".tab-section"));
+
+      function switchSection(secId) {
+        navButtons.forEach((btn) => {
+          const active = btn.dataset.sec === String(secId);
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        sections.forEach((sec) => {
+          sec.classList.toggle("active", sec.id === "sec-" + secId);
+        });
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchSection(btn.dataset.sec));
+      });
+
+      /* ----------------------------------------------------------------------
+         2. AUFKLAPPBARE REDEMITTEL-BAUSTEINE
+         ---------------------------------------------------------------------- */
+      const accTriggers = Array.from(document.querySelectorAll(".acc-trigger"));
+      accTriggers.forEach((trig) => {
+        trig.addEventListener("click", () => {
+          const panel = trig.nextElementSibling;
+          const isOpen = panel.classList.contains("open");
+          panel.classList.toggle("open", !isOpen);
+          trig.setAttribute("aria-expanded", String(!isOpen));
+          const signSpan = trig.querySelector("span:last-child");
+          if (signSpan) signSpan.textContent = !isOpen ? "−" : "+";
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. INTERAKTIVER ZEITPLAN-RECHNER (240 MINUTEN)
+         ---------------------------------------------------------------------- */
+      const TIME_STEPS = [
+        {
+          id: "readPlan",
+          label: "1. Text lesen, markieren & Gliederung",
+          note: "Aufgabe genau erfassen, Schlüsselstellen & Stilmittel markieren, Gliederung anlegen.",
+          color: "#1e3a8a",
+          defaultMin: 40
+        },
+        {
+          id: "introSummary",
+          label: "2. Einleitung & Zusammenfassung",
+          note: "Basissatz schreiben und Kernaussagen (inkl. Aufbau bei pragmatischen Texten) im Präsens fassen.",
+          color: "#1d4ed8",
+          defaultMin: 45
+        },
+        {
+          id: "analysis",
+          label: "3. Analyse (Sprache, Mittel & Wirkung)",
+          note: "Stilmittel, Perspektive/Struktur und konkrete Leserwirkung mit Zeilenangaben belegen.",
+          color: "#c2410c",
+          defaultMin: 60
+        },
+        {
+          id: "furtherTask",
+          label: "4. Weiterführende Teilaufgabe & Schluss",
+          note: "Stellungnahme (ca. 250 Wörter) oder kreativer Schreibauftrag + Schlussgedanke & Gliederung.",
+          color: "#0f766e",
+          defaultMin: 70
+        },
+        {
+          id: "proofread",
+          label: "5. Korrekturlesen (Wörterbuch nutzen)",
+          note: "Rechtschreibung, Zeichensetzung, Kommasetzung, Tempus und vollständige Teilaufgaben prüfen.",
+          color: "#475569",
+          defaultMin: 25
+        }
+      ];
+
+      const TIME_PRESETS = {
+        balanced: [40, 45, 60, 70, 25],
+        "analysis-focus": [40, 40, 75, 60, 25],
+        "creative-focus": [35, 40, 55, 85, 25]
+      };
+
+      let currentMinutes = TIME_PRESETS.balanced.slice();
+
+      const timeBarVisual = document.getElementById("time-bar-visual");
+      const timeSlidersGrid = document.getElementById("time-sliders-grid");
+      const timeTotalRow = document.getElementById("time-total-row");
+      const presetChips = Array.from(document.querySelectorAll(".preset-chip"));
+
+      function renderTimePlanner() {
+        const total = currentMinutes.reduce((acc, v) => acc + v, 0);
+
+        timeBarVisual.innerHTML = TIME_STEPS.map((step, idx) => {
+          const mins = currentMinutes[idx];
+          const widthPct = total > 0 ? (mins / total) * 100 : 0;
+          return `<div class="time-seg" style="width:${widthPct}%; background:${step.color};" title="${escapeHtml(step.label)}: ${mins} Min.">${mins >= 18 ? mins + "'" : ""}</div>`;
+        }).join("");
+
+        timeSlidersGrid.innerHTML = TIME_STEPS.map((step, idx) => {
+          const mins = currentMinutes[idx];
+          return `
+            <div class="slider-item">
+              <div class="slider-top">
+                <label for="slider-${step.id}">${escapeHtml(step.label)}</label>
+                <span class="slider-val" id="val-${step.id}">${mins} Min.</span>
+              </div>
+              <input
+                type="range"
+                class="time-slider"
+                id="slider-${step.id}"
+                min="5"
+                max="110"
+                step="5"
+                value="${mins}"
+                data-step-idx="${idx}"
+              />
+              <p class="slider-note">${escapeHtml(step.note)}</p>
+            </div>
+          `;
+        }).join("");
+
+        const sliders = Array.from(document.querySelectorAll(".time-slider"));
+        sliders.forEach((sl) => {
+          sl.addEventListener("input", (e) => {
+            const idx = Number(e.target.dataset.stepIdx);
+            currentMinutes[idx] = Number(e.target.value);
+            presetChips.forEach((c) => c.classList.remove("active"));
+            renderTimePlanner();
+          });
+        });
+
+        const diff = 240 - total;
+        timeTotalRow.classList.toggle("over-budget", total > 240);
+        if (total === 240) {
+          timeTotalRow.innerHTML = `
+            <span>Gesamtzeit: <strong>240 / 240 Minuten</strong> – Zeitbudget perfekt ausgeschöpft!</span>
+            <span>Tipp: Plane mindestens 20–25 Min. für das Korrekturlesen ein.</span>
+          `;
+        } else if (total < 240) {
+          timeTotalRow.innerHTML = `
+            <span>Gesamtzeit: <strong>${total} / 240 Minuten</strong> (noch <strong>${diff} Min.</strong> Puffer übrig)</span>
+            <span>Du kannst Puffer auf Analyse, Stellungnahme oder Korrektur verteilen.</span>
+          `;
+        } else {
+          timeTotalRow.innerHTML = `
+            <span>Gesamtzeit: <strong>${total} / 240 Minuten</strong> (${Math.abs(diff)} Min. über der Prüfungszeit!)</span>
+            <span>Reduziere einzelne Regler, damit du in 240 Minuten fertig wirst.</span>
+          `;
+        }
+      }
+
+      presetChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          presetChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          const key = chip.dataset.timePreset;
+          if (TIME_PRESETS[key]) {
+            currentMinutes = TIME_PRESETS[key].slice();
+            renderTimePlanner();
+          }
+        });
+      });
+
+      renderTimePlanner();
+
+      /* ----------------------------------------------------------------------
+         4. BEREICH 2: TEXTSORTEN-VERGLEICH
+         ---------------------------------------------------------------------- */
+      const GENRES = [
+        {
+          id: "kommentar",
+          group: "pragmatik",
+          name: "Kommentar",
+          badge: "Pragmatischer Text",
+          summary: "Meinungsbetonter journalistischer Text, der ein aktuelles Thema bewertet und eine klare Position vertritt.",
+          intention: "Leser/-innen zum Nachdenken anregen und von einem Standpunkt überzeugen.",
+          features: "Klare These/Haltung, Argumente & Begründungen, pointierte Zuspitzung, oft ein Fazit oder Appell.",
+          examFocus: "Aufbau der Argumentation/Abschnitte nachzeichnen, meinungsbildende Sprache und Wirkung untersuchen."
+        },
+        {
+          id: "glosse",
+          group: "pragmatik",
+          name: "Glosse",
+          badge: "Pragmatischer Text",
+          summary: "Kurzweiliger, oft witziger bis spöttischer Meinungsbeitrag über Alltags- oder Gesellschaftsphänomene.",
+          intention: "Kritik oder Missstände satirisch/ironisch entlarven und unterhalten.",
+          features: "Ironie, Übertreibung (Hyperbel), Wortspiele, unerwartete Wendungen, zugespitzte Pointe.",
+          examFocus: "Glossen-Merkmale am Text belegen und zeigen, wie Ironie/Übertreibung den Leser zum Schmunzeln oder Nachdenken bringt."
+        },
+        {
+          id: "reportage",
+          group: "pragmatik",
+          name: "Reportage",
+          badge: "Pragmatischer Text",
+          summary: "Lebendiger, authentischer Tatsachenbericht vor Ort mit recherchierten Fakten und menschlichen Eindrücken.",
+          intention: "Ereignisse, Orte oder Menschen anschaulich und atmosphärisch erlebbar machen.",
+          features: "Szenische Schilderungen, O-Töne/Zitate, Details zu Ort & Atmosphäre, Wechsel aus Fakten und Eindrücken.",
+          examFocus: "Sinnabschnitte und Szenenwechsel erfassen, anschauliche Wortwahl/Bilder sowie Leserwirkung herausarbeiten."
+        },
+        {
+          id: "bericht",
+          group: "pragmatik",
+          name: "Bericht",
+          badge: "Pragmatischer Text",
+          summary: "Sachliche, nüchterne Information über ein Ereignis oder einen Sachverhalt.",
+          intention: "Objektiv, übersichtlich und nachvollziehbar informieren.",
+          features: "Sachlicher Stil, W-Fragen (wer, was, wann, wo, wie, warum), Verzicht auf eigene Gefühle/Wertungen.",
+          examFocus: "Sachliche Gliederung zusammenfassen und prüfen, ob neutrale Sprache vorherrscht."
+        },
+        {
+          id: "kurzgeschichte",
+          group: "literatur",
+          name: "Kurzgeschichte",
+          badge: "Literarischer Text",
+          summary: "Verdichtete Prosatexte über einen bedeutsamen Moment oder Konflikt im Leben einer Figur.",
+          intention: "Einen Konflikt, eine Wendung oder innere Erfahrung verdichtet darstellen.",
+          features: "Unvermittelter Einstieg, offenes Ende, wenige Figuren, knapper Raum/Zeitrahmen, oft symbolische Details.",
+          examFocus: "Konflikt, Figurenverhalten, Erzählperspektive und symbolische/bildhafte Mittel sowie inneren Monolog/Perspektivenwechsel."
+        },
+        {
+          id: "erzaehlung",
+          group: "literatur",
+          name: "Roman- / Erzählungsausschnitt",
+          badge: "Literarischer Text",
+          summary: "Ausgeschnittener Teil einer größeren epischen Erzählung oder eines Romans.",
+          intention: "Figurenbeziehungen, Entwicklungen, Spannungen oder Wertekonflikte vertieft zeigen.",
+          features: "Ausgeprägtere Figurenzeichnung, Dialoge, Stimmungswechsel, Rückblenden oder Vorausdeutungen.",
+          examFocus: "Figuren und Konflikte analysieren, Perspektive und sprachliche Mittel deuten sowie Szenen weiterschreiben."
+        },
+        {
+          id: "parabel-satire",
+          group: "literatur",
+          name: "Parabel / Satire",
+          badge: "Literarischer Text",
+          summary: "Bildhafte Gleichnisgeschichte (Parabel) mit übertragener Bedeutung bzw. spöttisch-kritische Textform (Satire).",
+          intention: "Durch Bildübertragung (Parabel) oder beißende Kritik (Satire) eine tiefere Wahrheit/Missstände aufdecken.",
+          features: "Bildebene und Sachebene (Parabel), Übertreibung, Kontrast, Entlarvung gesellschaftlicher Schwächen.",
+          examFocus: "Übertragene Bedeutung / Kritik herausarbeiten, Stilmittel benennen und deren Wirkung begründen."
+        }
+      ];
+
+      const genreTabsEl = document.getElementById("genre-tabs");
+      const genreDetailBoxEl = document.getElementById("genre-detail-box");
+      let activeGenreId = GENRES[0].id;
+
+      function renderGenres() {
+        genreTabsEl.innerHTML = GENRES.map((g) => {
+          const isActive = g.id === activeGenreId;
+          const activeClass = isActive
+            ? g.group === "pragmatik"
+              ? "active-blau"
+              : "active-smaragd"
+            : "";
+          return `<button type="button" class="genre-btn ${activeClass}" data-genre-id="${g.id}">${escapeHtml(g.name)}</button>`;
+        }).join("");
+
+        const g = GENRES.find((item) => item.id === activeGenreId) || GENRES[0];
+        const borderColor = g.group === "pragmatik" ? "var(--blau-primary)" : "var(--smaragd-primary)";
+        const bgColor = g.group === "pragmatik" ? "var(--blau-bg)" : "var(--smaragd-bg)";
+
+        genreDetailBoxEl.style.borderColor = borderColor;
+        genreDetailBoxEl.style.backgroundColor = bgColor;
+        genreDetailBoxEl.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <h4 style="margin:0; font-size:1.15rem; font-weight:800;">${escapeHtml(g.name)}</h4>
+            <span class="pillar-tag">${escapeHtml(g.badge)}</span>
+          </div>
+          <p style="margin:0.5rem 0 0; font-size:0.95rem;">${escapeHtml(g.summary)}</p>
+          <div class="genre-meta-grid">
+            <div class="genre-meta-card">
+              <strong>Absicht</strong>
+              ${escapeHtml(g.intention)}
+            </div>
+            <div class="genre-meta-card">
+              <strong>Typische Merkmale</strong>
+              ${escapeHtml(g.features)}
+            </div>
+            <div class="genre-meta-card">
+              <strong>Prüfungsfokus</strong>
+              ${escapeHtml(g.examFocus)}
+            </div>
+          </div>
+        `;
+
+        Array.from(document.querySelectorAll(".genre-btn")).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeGenreId = btn.dataset.genreId;
+            renderGenres();
+          });
+        });
+      }
+
+      renderGenres();
+
+      /* ----------------------------------------------------------------------
+         5. BEREICH 2: FILTERBARES STILMITTEL- & WIRKUNGS-LEXIKON
+         ---------------------------------------------------------------------- */
+      const LEXICON_ITEMS = [
+        {
+          name: "Metapher",
+          cat: "bildhaft",
+          catLabel: "Bildhafte Sprache",
+          example: "„Ein Meer aus Lichtern erstreckte sich vor uns.“",
+          effect: "Überträgt ein Bild auf einen abstrakten oder komplexen Sachverhalt, macht ihn anschaulich und weckt Vorstellungsbilder."
+        },
+        {
+          name: "Vergleich",
+          cat: "bildhaft",
+          catLabel: "Bildhafte Sprache",
+          example: "„Er blieb ruhig wie ein Fels in der Brandung.“",
+          effect: "Verknüpft zwei Dinge über ‚wie‘ oder ‚als‘, um eine Eigenschaft besonders klar und nachvollziehbar hervorzuheben."
+        },
+        {
+          name: "Personifikation",
+          cat: "bildhaft",
+          catLabel: "Bildhafte Sprache",
+          example: "„Der Wind flüsterte Geheimnisse durch die Gassen.“",
+          effect: "Verleiht Unbelebtem menschliche Züge oder Gefühle und erzeugt dadurch Atmosphäre, Spannung oder Lebendigkeit."
+        },
+        {
+          name: "Alliteration",
+          cat: "rhetorik",
+          catLabel: "Rhetorik & Ton",
+          example: "„schnell, sicher und sauber“",
+          effect: "Bindet Wörter durch gleichen Anfangslaut klanglich zusammen, prägt sich leicht ein und verstärkt den Rhythmus."
+        },
+        {
+          name: "Anapher",
+          cat: "rhetorik",
+          catLabel: "Rhetorik & Ton",
+          example: "„Kein Wort der Entschuldigung. Kein Blick zurück.“",
+          effect: "Wiederholt den Satzanfang und baut Nachdruck, Dringlichkeit oder eine eindringliche Steigerung auf."
+        },
+        {
+          name: "Klimax",
+          cat: "rhetorik",
+          catLabel: "Rhetorik & Ton",
+          example: "„Das kostet Zeit, Nerven und am Ende unsere Glaubwürdigkeit.“",
+          effect: "Steigert Begriffe schrittweise bis zum Höhepunkt und macht die Tragweite einer Aussage deutlich."
+        },
+        {
+          name: "Rhetorische Frage",
+          cat: "rhetorik",
+          catLabel: "Rhetorik & Ton",
+          example: "„Wer möchte schon auf Dauer seine Freiheit aufgeben?“",
+          effect: "Erwartet keine Antwort, sondern bindet Leser/-innen ein, legt eine Position nahe und wirkt appellativ."
+        },
+        {
+          name: "Ironie / Sarkasmus",
+          cat: "rhetorik",
+          catLabel: "Rhetorik & Ton",
+          example: "„Wirklich eine Glanzleistung, den Zug um eine Minute zu verpassen.“",
+          effect: "Sagt das Gegenteil des Gemeinten, um Kritik, Spott oder Widersprüche scharf und pointiert offenzulegen."
+        },
+        {
+          name: "Ellipsen / Parataxe vs. Hypotaxe",
+          cat: "syntax",
+          catLabel: "Satzbau & Stil",
+          example: "„Stille. Dann ein Schritt. Nichts.“ vs. verschachtelter Schachtelsatz",
+          effect: "Kurze Sätze/Ellipsen wirken zackig, spannend oder stockend; lange Hypotaxen bilden komplexe Zusammenhänge ab."
+        },
+        {
+          name: "Erzählperspektive (Ich / Personal / Auktorial)",
+          cat: "perspektive",
+          catLabel: "Erzählperspektive",
+          example: "Ich-Erzähler (nah), personal (aus Figur), auktorial (überblickend)",
+          effect: "Steuert Nähe oder Distanz: Ich-/personale Perspektive schafft Empathie/Spannung, auktoriale Perspektive Überblick und Kommentar."
+        }
+      ];
+
+      const lexiconGridEl = document.getElementById("lexicon-grid");
+      const lexFilters = Array.from(document.querySelectorAll(".lex-filter"));
+
+      function renderLexicon(filter) {
+        const list = filter === "all" ? LEXICON_ITEMS : LEXICON_ITEMS.filter((i) => i.cat === filter);
+        lexiconGridEl.innerHTML = list
+          .map(
+            (item) => `
+            <article class="lex-card ${item.cat}">
+              <div class="lex-top">
+                <h4 class="lex-name">${escapeHtml(item.name)}</h4>
+                <span class="lex-cat-pill">${escapeHtml(item.catLabel)}</span>
+              </div>
+              <p class="lex-example">${escapeHtml(item.example)}</p>
+              <p class="lex-effect"><strong>Wirkung:</strong> ${escapeHtml(item.effect)}</p>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      lexFilters.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lexFilters.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderLexicon(btn.dataset.lexFilter);
+        });
+      });
+
+      renderLexicon("all");
+
+      /* ----------------------------------------------------------------------
+         6. BEREICH 2: INTERAKTIVER WIRKUNGS-TRAINER
+         ---------------------------------------------------------------------- */
+      const TRAINER_TASKS = [
+        {
+          device: "Anapher & Klimax",
+          quote: "„Kein Plan, kein Rückhalt, kein Ausweg – das Scheitern schien besiegelt.“",
+          options: [
+            "Die dreifache Wiederholung ‚kein‘ steigert den Druck und verdeutlicht die wachsende Ausweglosigkeit für die Figur.",
+            "Die Formulierung zeigt, dass die Figur eigentlich ganz gelassen und optimistisch auf die Zukunft blickt.",
+            "Der Satz soll lediglich eine sachliche Statistik ohne emotionale Färbung wiedergeben."
+          ],
+          correct: 0,
+          explain: "Die Anapher (‚kein …‘) und die Steigerung bis zum ‚Scheitern‘ verstärken den Eindruck von Enge und Aussichtslosigkeit."
+        },
+        {
+          device: "Ironie",
+          quote: "„Wie praktisch, dass der Akku ausgerechnet fünf Minuten vor der wichtigen Präsentation leer ist.“",
+          options: [
+            "Der Text lobt die Technik ausdrücklich als besonders zuverlässig im Alltag.",
+            "Durch die spöttische Gegenüberstellung von ‚praktisch‘ und dem Missgeschick wird der Ärger pointiert hervorgehoben.",
+            "Es handelt sich um eine rein wissenschaftliche Bedienungsanleitung."
+          ],
+          correct: 1,
+          explain: "Ironie liegt vor, weil das Gegenteil des Wörtlichen gemeint ist – das unterstreicht den Ärger über den ungünstigen Zeitpunkt."
+        },
+        {
+          device: "Personifikation",
+          quote: "„Die alte Turmuhr blickte streng auf den leeren Marktplatz herab.“",
+          options: [
+            "Die Uhr bekommt menschliche Züge (‚blickte streng‘), was eine unheimliche oder prüfende Stimmung erzeugt.",
+            "Die Stelle beweist, dass eine echte Person auf dem Kirchturm sitzt und die Passanten zählt.",
+            "Der Satz dient ausschließlich dazu, die genaue Uhrzeit in Minuten anzugeben."
+          ],
+          correct: 0,
+          explain: "Eine Personifikation überträgt menschliches Verhalten auf ein Ding und prägt hier die Atmosphäre des Platzes."
+        }
+      ];
+
+      let trainerIdx = 0;
+      let trainerAnswered = false;
+      const trainerStageEl = document.getElementById("trainer-stage");
+      const trainerNextBtn = document.getElementById("trainer-next-btn");
+
+      function renderTrainer() {
+        trainerAnswered = false;
+        const task = TRAINER_TASKS[trainerIdx];
+
+        trainerStageEl.innerHTML = `
+          <div style="font-size:0.82rem; font-weight:800; color:var(--amber-dark); text-transform:uppercase; letter-spacing:0.05em;">
+            Merkmal: ${escapeHtml(task.device)} (Aufgabe ${trainerIdx + 1} / ${TRAINER_TASKS.length})
+          </div>
+          <div class="trainer-quote">${escapeHtml(task.quote)}</div>
+          <div class="trainer-options">
+            ${task.options
+              .map(
+                (opt, i) => `
+                <button type="button" class="trainer-opt-btn" data-t-opt="${i}">${escapeHtml(opt)}</button>
+              `
+              )
+              .join("")}
+          </div>
+          <div class="q-feedback" id="trainer-feedback" role="status" aria-live="polite"></div>
+        `;
+
+        const btns = Array.from(document.querySelectorAll(".trainer-opt-btn"));
+        const fb = document.getElementById("trainer-feedback");
+
+        btns.forEach((b) => {
+          b.addEventListener("click", () => {
+            if (trainerAnswered) return;
+            trainerAnswered = true;
+            const chosen = Number(b.dataset.tOpt);
+            const ok = chosen === task.correct;
+
+            btns.forEach((item, i) => {
+              item.disabled = true;
+              if (i === task.correct) item.classList.add("right");
+              else if (i === chosen && !ok) item.classList.add("wrong");
+            });
+
+            fb.className = "q-feedback show " + (ok ? "correct" : "wrong");
+            fb.innerHTML = `
+              <strong>${ok ? "✓ Treffende Wirkungsanalyse!" : "✗ Nicht ganz – so wirkt das Mittel:"}</strong>
+              <p style="margin:0.35rem 0 0; font-size:0.9rem;">${escapeHtml(task.explain)}</p>
+            `;
+          });
+        });
+      }
+
+      trainerNextBtn.addEventListener("click", () => {
+        trainerIdx = (trainerIdx + 1) % TRAINER_TASKS.length;
+        renderTrainer();
+      });
+
+      renderTrainer();
+
+      /* ----------------------------------------------------------------------
+         7. BEREICH 3: PRÜFUNGSPRAXIS (2022–2026) & INTERAKTIVE TEXTMARKIERUNG
+         ---------------------------------------------------------------------- */
+      const EXAM_YEARS = [
+        {
+          year: "2026",
+          track: "prag",
+          trackLabel: "Pragmatischer Text (Glosse / Trend)",
+          topic: "Selbstoptimierung & Alltagstrends (z. B. Schritte-Zählen & Fitness-Hype)",
+          tasks: [
+            "Inhalt zusammenfassen, sodass der Aufbau / die Sinnabschnitte erkennbar werden",
+            "Sprachliche Auffälligkeiten (Ironie, Wortwahl, Zuspitzung) und ihre Wirkung beschreiben",
+            "Merkmale der Textsorte (z. B. Glosse) am Text nachweisen + Stellungnahme (ca. 250 Wörter) & kreativer Schreibauftrag"
+          ]
+        },
+        {
+          year: "2025",
+          track: "prag",
+          trackLabel: "Pragmatischer Text (Reportage)",
+          topic: "Technik, Nachhaltigkeit & Lebensweisen im Wandel",
+          tasks: [
+            "Inhalt des Textes unter Berücksichtigung des Aufbaus zusammenfassen",
+            "Sprachliche Mittel (u. a. Metaphern, anschauliche Adjektive/Verben, Bewertung) und Wirkung untersuchen",
+            "Textsorte bestimmen/nachweisen sowie Position beziehen (ca. 250 Wörter) und Szene/Eindrücke schildern"
+          ]
+        },
+        {
+          year: "2024",
+          track: "lit",
+          trackLabel: "Literarischer Text (Erzählung / Roman)",
+          topic: "Zwischenmenschliche Begegnungen, Erinnerungen & innere Entscheidungen",
+          tasks: [
+            "Wesentliche Handlungsschritte und Konflikte sachlich im Präsens zusammenfassen",
+            "Erzählperspektive, Figurenverhalten und sprachliche Bilder mit Wirkung analysieren",
+            "Weiterführender Schreibauftrag (z. B. innerer Monolog, Perspektivenwechsel oder Figurenvergleich) + Gliederung"
+          ]
+        },
+        {
+          year: "2022–2023",
+          track: "prag",
+          trackLabel: "Pragmatisch & Literarisch (Kommentar / Kurzprosa)",
+          topic: "Medien, Gesellschaft & Konflikte in Alltag und Literatur",
+          tasks: [
+            "Kernaussagen strukturiert zusammenfassen und Argumentations- bzw. Handlungslinie offenlegen",
+            "Stilmittel, Satzbau und Tonlage untersuchen und Wirkung auf die Leserschaft begründen",
+            "Begründete Stellungnahme (ca. 250 Wörter) oder produktive Textarbeit sowie saubere Gliederung"
+          ]
+        }
+      ];
+
+      const yearsGridEl = document.getElementById("years-grid");
+      yearsGridEl.innerHTML = EXAM_YEARS.map(
+        (y) => `
+        <article class="year-card">
+          <div class="year-head">
+            <span class="year-badge">Prüfungsjahr ${escapeHtml(y.year)}</span>
+            <span class="year-track-tag ${y.track}">${escapeHtml(y.trackLabel)}</span>
+          </div>
+          <h4 class="year-topic">${escapeHtml(y.topic)}</h4>
+          <ul class="year-tasks">
+            ${y.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+          </ul>
+        </article>
+      `
+      ).join("");
+
+      const hlButtons = Array.from(document.querySelectorAll(".hl-btn"));
+      const markSpans = Array.from(document.querySelectorAll(".mark-span"));
+
+      function applySampleHighlights(mode) {
+        markSpans.forEach((span) => {
+          span.classList.remove("active-mittel", "active-persp", "active-kern");
+          const role = span.dataset.role;
+          if (mode === "all" || mode === role) {
+            if (role === "mittel") span.classList.add("active-mittel");
+            if (role === "persp") span.classList.add("active-persp");
+            if (role === "kern") span.classList.add("active-kern");
+          }
+        });
+      }
+
+      hlButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hlButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applySampleHighlights(btn.dataset.hl);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. BEREICH 4: QUIZ IN 3 SCHWIERIGKEITSSTUFEN (18 FRAGEN)
+         ---------------------------------------------------------------------- */
+      const QUIZ_BY_LEVEL = {
+        1: [
+          {
+            type: "Prüfungsrahmen",
+            q: "Wie viel reine Bearbeitungszeit hast du im bayerischen Realschulabschluss Deutsch insgesamt?",
+            options: ["180 Minuten", "240 Minuten", "300 Minuten"],
+            correct: 1,
+            explain: "Für die schriftliche Abschlussprüfung im Fach Deutsch stehen insgesamt 240 Minuten zur Verfügung."
+          },
+          {
+            type: "Aufgabenwahl",
+            q: "Wie viele Themen stehen dir in der Deutsch-Abschlussprüfung zur Auswahl?",
+            options: [
+              "Drei Themen (u. a. Materialgestütztes Argumentieren, Erschließen pragmatischer Texte, Erschließen literarischer Texte)",
+              "Zwei Themen (nur Erörterung und Gedichtinterpretation)",
+              "Fünf verpflichtende Kurzaufgaben ohne Wahlmöglichkeit"
+            ],
+            correct: 0,
+            explain: "Du wählst eines der drei gestellten Themen aus (Materialgestütztes Argumentieren, Erschließen eines pragmatischen Textes oder Erschließen eines literarischen Textes)."
+          },
+          {
+            type: "Hilfsmittel",
+            q: "Welches Hilfsmittel ist in der Deutsch-Abschlussprüfung an bayerischen Realschulen zugelassen?",
+            options: [
+              "Ein gedrucktes deutsches Rechtschreibwörterbuch",
+              "Ein Synonym- und Stilmittel-Lexikon mit Musterlösungen",
+              "Ein Taschenrechner mit Textspeicher"
+            ],
+            correct: 0,
+            explain: "Zugelassen ist ein gedrucktes deutsches Rechtschreibwörterbuch nach aktueller amtlicher Regelung."
+          },
+          {
+            type: "Zeitform",
+            q: "In welcher Zeitform stehen Inhaltsangabe und Textanalyse im TGA?",
+            options: ["Im Präteritum", "Im Präsens", "Im Futur I"],
+            correct: 1,
+            explain: "Zusammenfassung und Analyse werden im Präsens verfasst; Vorzeitiges im Text wird mit Perfekt oder Plusquamperfekt markiert."
+          },
+          {
+            type: "Aufbau",
+            q: "Was gehört in den Basissatz der Einleitung?",
+            options: [
+              "Autor/-in, Titel, Textsorte, Quelle/Jahr sowie Thema bzw. Anliegen des Textes",
+              "Alle wörtlichen Zitate aus dem Schlussteil des Textes",
+              "Eine ausführliche persönliche Bewertung aller Figuren"
+            ],
+            correct: 0,
+            explain: "Der Basissatz nennt die wichtigsten Eckdaten des Textes (Autor/-in, Titel, Textsorte, Erscheinungsjahr/Quelle) und führt zum Thema hin."
+          },
+          {
+            type: "Wahr / Falsch",
+            q: "Wahr oder Falsch: In einer Inhaltsangabe soll man eigene Meinungen und detaillierte Nebenszenen ausbreiten.",
+            options: ["Wahr", "Falsch"],
+            correct: 1,
+            explain: "Falsch! Eine Inhaltsangabe fasst nur die wesentlichen Inhalte sachlich, in eigenen Worten und im Präsens zusammen."
+          }
+        ],
+        2: [
+          {
+            type: "Stilmittel & Wirkung",
+            q: "Was bewirkt eine Klimax in einem Text häufig?",
+            options: [
+              "Sie steigert Gedanken oder Begriffe schrittweise bis zu einem Höhepunkt und erhöht den Nachdruck.",
+              "Sie wandelt einen Sachtext automatisch in ein Gedicht mit Reimschema um.",
+              "Sie vermeidet jede Betonung und macht den Satz völlig emotionslos."
+            ],
+            correct: 0,
+            explain: "Eine Klimax baut eine Steigerung auf (z. B. ‚klein, größer, am größten‘ oder inhaltlich zugespitzt) und lenkt die Aufmerksamkeit auf den Höhepunkt."
+          },
+          {
+            type: "Textsortenwissen",
+            q: "Welche Textsorte verbindet satirische Zuspitzung, Ironie und oft pointierte Kritik an Alltags- oder Gesellschaftsphänomenen?",
+            options: ["Glosse", "Sachbericht", "Gebrauchsanweisung"],
+            correct: 0,
+            explain: "Die Glosse greift aktuelle oder alltägliche Themen oft ironisch, witzig oder satirisch auf und spitzt sie zu."
+          },
+          {
+            type: "Erzählperspektive",
+            q: "Welche Wirkung hat eine Ich-Erzählung im literarischen Text oft auf die Leserschaft?",
+            options: [
+              "Sie kann große Nähe, Unmittelbarkeit und Einblick in Gedanken und Gefühle der erzählenden Figur schaffen.",
+              "Sie erlaubt grundsätzlich keinerlei subjektive Eindrücke.",
+              "Sie kommt nur in Sachtexten und Statistiken vor."
+            ],
+            correct: 0,
+            explain: "Durch die Ich-Perspektive erlebt man das Geschehen aus der Sicht der Figur und erhält oft direkten Zugang zu deren Empfindungen."
+          },
+          {
+            type: "Wirkungsanalyse",
+            q: "Warum reicht es in der Analyse nicht aus, nur ‚Metapher‘ oder ‚Alliteration‘ hinzuschreiben?",
+            options: [
+              "Weil die Aufgabenstellung nach der Wirkung fragt – man muss erklären, was das Mittel beim Leser bewirkt und es belegen.",
+              "Weil Fachbegriffe in der Realschulprüfung verboten sind.",
+              "Weil Stilmittel nur in der Einleitung erwähnt werden dürfen."
+            ],
+            correct: 0,
+            explain: "Punkte gibt es für das genaue Erkennen, Belegen am Text und das nachvollziehbare Erklären der Wirkung."
+          },
+          {
+            type: "Satzbau",
+            q: "Welche Wirkung können kurze Hauptsätze / Ellipsen in einer spannenden Szene haben?",
+            options: [
+              "Sie erzeugen Tempo, Knappheit, Spannung oder stockende Betroffenheit.",
+              "Sie machen den Text immer unverständlich und langatmig.",
+              "Sie ersetzen vollständig die Gliederung des Aufsatzes."
+            ],
+            correct: 0,
+            explain: "Knappe Sätze und Ellipsen verdichten das Tempo oder lassen eine Situation abrupt und eindringlich wirken."
+          },
+          {
+            type: "Pragmatik vs. Literatur",
+            q: "Worauf solltest du bei der Zusammenfassung eines pragmatischen Textes besonders achten?",
+            options: [
+              "Auf den Aufbau / die Sinnabschnitte des Textes, damit die Gedankenschritte erkennbar werden.",
+              "Darauf, ein fiktives Ende für die Hauptfigur zu erfinden.",
+              "Auf das Weglassen aller inhaltlichen Hauptpunkte."
+            ],
+            correct: 0,
+            explain: "Bei pragmatischen Texten wird in Prüfungsaufgaben häufig verlangt, die Zusammenfassung so zu gestalten, dass der Aufbau des Textes erkennbar wird."
+          }
+        ],
+        3: [
+          {
+            type: "Fehlerdiagnose",
+            q: "Welche Formulierung ist für eine TGA-Analyse am besten geeignet?",
+            options: [
+              "„In Zeile 9 steht eine Personifikation.“",
+              "„Durch die Personifikation ‚…‘ (Z. 9) wirkt die Natur bedrohlich und verstärkt die angstvolle Stimmung.“",
+              "„Der Autor hat das geschrieben, weil es halt so im Text steht.“"
+            ],
+            correct: 1,
+            explain: "Hier werden Stilmittel, Beleg (Zitat + Zeilenangabe) und konkrete Wirkung auf Stimmung/Leser sauber verknüpft."
+          },
+          {
+            type: "Prüfungspraxis 2022–2026",
+            q: "Welche Kombination von Teilaufgaben ist typisch für pragmatische TGA-Aufgaben der letzten Prüfungsjahre?",
+            options: [
+              "Zusammenfassung (mit Aufbau), sprachliche Mittel & Wirkung, Textsortennachweis sowie Stellungnahme / kreativer Schreibauftrag",
+              "Nur ein einziges Gedicht auswendig aufsagen",
+              "Ausschließlich Tabellen aus einem Mathebuch berechnen"
+            ],
+            correct: 0,
+            explain: "In den Prüfungen der letzten Jahre begegnen dir genau diese Bausteine: Inhaltsangabe/Aufbau, Sprache & Wirkung, Textsorten- bzw. Themenbezug und Stellungnahme/kreativer Teil."
+          },
+          {
+            type: "Stolperstein-Check",
+            q: "Was ist ein klassischer Fehler beim Schlussgedanken eines Aufsatzes?",
+            options: [
+              "Den gesamten Text noch einmal ausführlich nachzuerzählen oder plötzlich völlig neue Hauptargumente aufzumachen.",
+              "Den Gedanken abzurunden und einen Ausblick oder Bezug zur Gegenwart herzustellen.",
+              "Einen klaren Schlusspunkt für den eigenen Aufsatz zu setzen."
+            ],
+            correct: 0,
+            explain: "Der Schluss soll abrunden und ausblicken – nicht die gesamte Zusammenfassung wiederholen."
+          },
+          {
+            type: "Stellungnahme",
+            q: "Was ist bei einer Stellungnahme (z. B. ‚Lege deine Position in etwa 250 Wörtern dar‘) besonders wichtig?",
+            options: [
+              "Eine klare eigene Haltung einnehmen, Argumente nachvollziehbar begründen und die ungefähre Wortvorgabe im Blick behalten.",
+              "Gar keine eigene Meinung zeigen und nur Wörter zählen.",
+              "Die Zusammenfassung aus Hauptteil 1 wortwörtlich kopieren."
+            ],
+            correct: 0,
+            explain: "In der Stellungnahme zeigst du eine begründete eigene Position zum aufgeworfenen Problem und achtest auf Angemessenheit und Umfang."
+          },
+          {
+            type: "Kreativer Schreibauftrag",
+            q: "Worauf musst du achten, wenn ein innerer Monolog oder Perspektivenwechsel verlangt ist?",
+            options: [
+              "Auf die passende Figur/Perspektive, die Situation im Text und einen stimmigen Ton – ohne den Text einfach nachzuerzählen.",
+              "Auf das Weglassen jeglicher Gefühle und Gedanken.",
+              "Auf das Streichen der Gliederung."
+            ],
+            correct: 0,
+            explain: "Bei kreativen Teilaufgaben (wie innerem Monolog oder Perspektivenwechsel) schlüpfst du passend zur Situation in die Rolle und gestaltest sie glaubwürdig."
+          },
+          {
+            type: "Korrekturstrategie",
+            q: "Welche Prüfliste hilft am Ende der 240 Minuten am zuverlässigsten?",
+            options: [
+              "Alle Teilaufgaben abgehakt? Präsens in der Analyse? Belege/Zeilenangaben vorhanden? Gliederung dabei? Rechtschreibung im Wörterbuch geprüft?",
+              "Nur auf die Seitenzahl schauen und sofort abgeben.",
+              "Alle Kommas streichen, damit keine Kommafehler entstehen."
+            ],
+            correct: 0,
+            explain: "Ein systematisches Korrekturlesen anhand der Aufgabenstellung, Zeitform, Belege und Rechtschreibung sichert wertvolle Punkte."
+          }
+        ]
+      };
+
+      const LEVEL_LABELS = {
+        1: "Stufe 1: Basis",
+        2: "Stufe 2: Fortgeschritten",
+        3: "Stufe 3: Prüfungsniveau"
+      };
+
+      let selectedLevel = 1;
+      let qIndex = 0;
+      let qScore = 0;
+      let qAnswered = false;
+      let qHistory = [];
+
+      const levelButtons = Array.from(document.querySelectorAll(".level-card-btn"));
+      const qCounterEl = document.getElementById("q-counter");
+      const qScoreEl = document.getElementById("q-score");
+      const qLevelPillEl = document.getElementById("q-level-pill");
+      const qProgressFillEl = document.getElementById("q-progress-fill");
+      const qStageEl = document.getElementById("q-stage");
+      const qResetBtn = document.getElementById("q-reset-btn");
+
+      function initLevel(lvl) {
+        selectedLevel = Number(lvl);
+        qIndex = 0;
+        qScore = 0;
+        qAnswered = false;
+        qHistory = [];
+
+        levelButtons.forEach((btn) => {
+          btn.classList.remove("selected-1", "selected-2", "selected-3");
+          if (Number(btn.dataset.level) === selectedLevel) {
+            btn.classList.add("selected-" + selectedLevel);
+          }
+        });
+
+        qLevelPillEl.textContent = LEVEL_LABELS[selectedLevel];
+        renderQuizQuestion();
+      }
+
+      function updateQuizHud() {
+        const list = QUIZ_BY_LEVEL[selectedLevel];
+        const total = list.length;
+        const shown = Math.min(qIndex + 1, total);
+        qCounterEl.textContent = `Frage ${shown} / ${total}`;
+        qScoreEl.textContent = `Punkte: ${qScore} / ${total}`;
+        const pct = Math.round(((qIndex + (qAnswered ? 1 : 0)) / total) * 100);
+        qProgressFillEl.style.width = `${pct}%`;
+      }
+
+      function renderQuizQuestion() {
+        qAnswered = false;
+        updateQuizHud();
+
+        const list = QUIZ_BY_LEVEL[selectedLevel];
+        const item = list[qIndex];
+
+        qStageEl.innerHTML = `
+          <span class="q-type-tag">${escapeHtml(item.type)}</span>
+          <h3 class="q-text">${escapeHtml(item.q)}</h3>
+          <div class="q-options">
+            ${item.options
+              .map(
+                (opt, i) => `
+                <button type="button" class="q-opt-btn" data-q-opt="${i}">
+                  <span>${escapeHtml(opt)}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+          <div class="q-feedback" id="q-feedback" role="status" aria-live="polite"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-blau" id="q-next-btn" disabled>
+              ${qIndex === list.length - 1 ? "Auswertung anzeigen" : "Nächste Frage"}
+            </button>
+          </div>
+        `;
+
+        const optBtns = Array.from(document.querySelectorAll(".q-opt-btn"));
+        const fbEl = document.getElementById("q-feedback");
+        const nextBtn = document.getElementById("q-next-btn");
+
+        optBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (qAnswered) return;
+            qAnswered = true;
+            const chosen = Number(btn.dataset.qOpt);
+            const isOk = chosen === item.correct;
+
+            if (isOk) qScore += 1;
+            qHistory.push({ item, chosen, isOk });
+
+            optBtns.forEach((ob, i) => {
+              ob.disabled = true;
+              if (i === item.correct) ob.classList.add("correct");
+              else if (i === chosen && !isOk) ob.classList.add("wrong");
+            });
+
+            fbEl.className = "q-feedback show " + (isOk ? "correct" : "wrong");
+            fbEl.innerHTML = `
+              <strong>${isOk ? "✓ Richtig!" : "✗ Nicht ganz – Erklärung:"}</strong>
+              <p style="margin:0.35rem 0 0; font-size:0.92rem;">${escapeHtml(item.explain)}</p>
+            `;
+
+            nextBtn.disabled = false;
+            updateQuizHud();
+          });
+        });
+
+        nextBtn.addEventListener("click", () => {
+          if (!qAnswered) return;
+          if (qIndex < list.length - 1) {
+            qIndex += 1;
+            renderQuizQuestion();
+          } else {
+            renderQuizSummary();
+          }
+        });
+      }
+
+      function renderQuizSummary() {
+        const list = QUIZ_BY_LEVEL[selectedLevel];
+        const total = list.length;
+        const pct = Math.round((qScore / total) * 100);
+        qProgressFillEl.style.width = "100%";
+        qCounterEl.textContent = `Fertig (${total} / ${total})`;
+        qScoreEl.textContent = `Punkte: ${qScore} / ${total} (${pct}%)`;
+
+        let headline = "Sehr stark!";
+        if (pct < 50) headline = "Guter Übungslauf – schau dir die Erklärungen an!";
+        else if (pct < 84) headline = "Gute Leistung – fast alles sitzt!";
+
+        qStageEl.innerHTML = `
+          <div class="summary-banner">
+            <span class="kicker">${escapeHtml(LEVEL_LABELS[selectedLevel])}</span>
+            <h3 class="summary-score">${qScore} von ${total} Punkten (${pct}%)</h3>
+            <p style="margin:0.2rem 0 0; font-weight:700;">${escapeHtml(headline)}</p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:1.4rem;">
+            <button type="button" class="btn btn-blau" id="summary-repeat-level">Diese Stufe wiederholen</button>
+            ${
+              selectedLevel < 3
+                ? `<button type="button" class="btn btn-amber" id="summary-next-level">Zur nächsten Stufe (${selectedLevel + 1}) wechseln</button>`
+                : ""
+            }
+          </div>
+
+          <h4 style="margin:0 0 0.75rem; font-size:1.05rem;">Antworten im Überblick</h4>
+          ${qHistory
+            .map((h, idx) => {
+              const userAns = h.item.options[h.chosen];
+              const rightAns = h.item.options[h.item.correct];
+              return `
+                <div class="summary-review-item ${h.isOk ? "ok" : "bad"}">
+                  <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                    <strong>${idx + 1}. ${escapeHtml(h.item.q)}</strong>
+                    <span style="font-weight:800; color:${h.isOk ? "var(--ok-text)" : "var(--err-text)"};">
+                      ${h.isOk ? "✓ Richtig" : "✗ Falsch"}
+                    </span>
+                  </div>
+                  <div style="font-size:0.89rem; margin-top:0.3rem;">
+                    Deine Wahl: <strong>${escapeHtml(userAns)}</strong>
+                    ${!h.isOk ? ` · Richtig: <strong>${escapeHtml(rightAns)}</strong>` : ""}
+                  </div>
+                  <p style="margin:0.35rem 0 0; font-size:0.86rem; color:var(--text-muted);">${escapeHtml(h.item.explain)}</p>
+                </div>
+              `;
+            })
+            .join("")}
+        `;
+
+        document.getElementById("summary-repeat-level").addEventListener("click", () => {
+          initLevel(selectedLevel);
+        });
+
+        const nextLvlBtn = document.getElementById("summary-next-level");
+        if (nextLvlBtn) {
+          nextLvlBtn.addEventListener("click", () => {
+            initLevel(selectedLevel + 1);
+          });
+        }
+      }
+
+      levelButtons.forEach((btn) => {
+        btn.addEventListener("click", () => initLevel(btn.dataset.level));
+      });
+
+      qResetBtn.addEventListener("click", () => initLevel(selectedLevel));
+
+      initLevel(1);
+
+      /* ----------------------------------------------------------------------
+         HILFSFUNKTION: HTML-ESCAPING
+         ---------------------------------------------------------------------- */
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+    })();
+  </script>
+</body>
+</html>
